@@ -1593,7 +1593,7 @@ One of the most useful lessons from this exercise was that successfully restorin
 - [Proxmox backup and restore procedure](docs/proxmox-backup-restore.md)
 - [Machine-account trust troubleshooting and recovery](docs/machine-account-trust-recovery.md)
 - [Isolated recovery network diagram](diagram/recovery-network.md)
-- [Recovery screenshot evidence](images/recovery-2026-12-05/)
+- [Screenshot evidence](../images/recovery-2026-12-05/)
 
 ---
 
