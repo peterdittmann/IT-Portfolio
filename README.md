@@ -67,7 +67,7 @@ My notes on how to approach common problems involving connectivity, DNS, permiss
 - **Windows:** Windows 10/11, Windows Server 2022, Active Directory, PowerShell, Command Prompt
 - **Linux and virtualization:** Ubuntu, Debian, Proxmox VE, QEMU/KVM, Docker
 - **Networking:** TCP/IP, DHCP, DNS, ICMP, Cloudflare Tunnel, UFW
-- **Support tasks:** hardware and driver troubleshooting, account administration, permissions, service checks, and technical documentation
+- - **Support tasks:** hardware and driver troubleshooting, Active Directory user administration, account lockout investigation and recovery, Windows Security event logs, authentication verification, permissions, service checks, and technical documentation
 
 I'm continuing to learn these tools. Listing one here means I've worked with it in a lab or personal project, not that I've administered it professionally.
 
