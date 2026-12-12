@@ -10,22 +10,49 @@ This is a personal homelab, not a production environment.
 
 ## Where things stand
 
-**Running:** Proxmox VE 9.2; Debian 13 lab container; AdGuard Home container (`192.168.1.11`); Windows Server 2022 domain controller `DC-01` (`192.168.1.12`); Windows 11 Pro client `WIN11-CLIENT` joined to `ad.seasonandsavour.com`. The client's domain secure-channel test returned `True`.
+**Running:** Proxmox VE 9.2; Debian 13 lab container; AdGuard Home container (`192.168.1.11`); Windows Server 2022 domain controller `DC-01` (`192.168.1.12`); Windows 11 Pro client `WIN11-CLIENT` joined to `ad.seasonandsavour.com`.
 
-> **Recovery milestone (December 5, 2026):** Restored the Windows domain controller and client to isolated VMs, repaired a failed machine secure channel, verified domain administrator authentication, Kerberos, SYSVOL/NETLOGON access and Group Policy processing. Both recovery VMs were shut down after testing.
->
-> **Next:** standard domain-user sign-in, OUs and groups, custom Group Policy, shared-folder permissions, backup redundancy and the separate CIM/WMI investigation.
+The client's domain secure channel and standard domain-user authentication have been verified.
+
+### Recent milestones
+
+**December 12, 2026 — Active Directory account recovery**
+
+I created a temporary fine-grained password policy for a test user and reproduced an account lockout from the Windows 11 client. I investigated the account properties and Security event logs, unlocked the account without resetting its password, and verified authentication through Kerberos tickets.
+
+After testing, I removed the temporary policy and confirmed that the original domain password policy remained unchanged.
+
+[Read the account recovery case study](docs/ad-user-provisioning-and-account-recovery.md) · [Simulated support ticket](docs/ad-account-recovery-ticket.md) · [Screenshot evidence](docs/ad-account-recovery-evidence.md)
+
+**December 5, 2026 — Backup and disaster recovery**
+
+Restored the Windows domain controller and client to isolated VMs, repaired a failed machine secure channel, and verified domain administrator authentication, Kerberos, SYSVOL/NETLOGON access and Group Policy processing. Both recovery VMs were shut down after testing.
+
+[Read the disaster recovery case study](docs/active-directory-disaster-recovery.md)
+
+**Next:** expand organisational units and security groups, create and verify custom Group Policy, test shared-folder and NTFS permissions, improve backup redundancy and investigate the separate CIM/WMI issue.
 
 ## Read the Windows work
 
-- [Windows Server 2022 and Active Directory deployment](docs/windows-server-ad-ds-deployment.md)
+### Support and troubleshooting
+
+- [Active Directory account lockout investigation and recovery](docs/ad-user-provisioning-and-account-recovery.md)
+- [Simulated help desk incident ticket](docs/ad-account-recovery-ticket.md)
+- [Account recovery screenshot evidence](docs/ad-account-recovery-evidence.md)
+- [Machine-account trust troubleshooting](docs/machine-account-trust-recovery.md)
 - [Windows 11 client, DNS troubleshooting, and domain join](docs/windows-client-domain-join.md)
+
+### Infrastructure and recovery
+
+- [Windows Server 2022 and Active Directory deployment](docs/windows-server-ad-ds-deployment.md)
 - [Active Directory backup and disaster recovery case study](docs/active-directory-disaster-recovery.md)
 - [Proxmox backup and isolated restore procedure](docs/proxmox-backup-restore.md)
-- [Machine-account trust troubleshooting](docs/machine-account-trust-recovery.md)
 - [Recovery network diagram](diagram/recovery-network.md)
-- [Plex Media Server deployment and Samsung TV playback troubleshooting](docs/plex-media-server-and-samsung-tv-troubleshooting.md)
 
+### Other services
+
+- [Plex Media Server deployment and Samsung TV playback troubleshooting](docs/plex-media-server-and-samsung-tv-troubleshooting.md)
+  
 ## Project navigation
 
 - [Current environment](#current-environment)
@@ -1441,11 +1468,11 @@ The environment will continue to evolve incrementally, with each service tested 
 
 ## 21-0. Next Priority
 
-1. Capture the `WIN11-CLIENT` computer object in Active Directory Users and Computers.
-2. Create a standard domain test user and validate interactive Windows 11 sign-in.
-3. Create small OUs and groups, then apply and verify one Group Policy.
-4. Build a test SMB share with deliberate NTFS/share permission scenarios.
-5. Document support incidents and verify DNS/forwarder behaviour.
+1. Expand the existing OU structure and create department-based security groups.
+2. Create and verify a custom Group Policy.
+3. Build a test SMB share with deliberate NTFS and share permission scenarios.
+4. Practise user onboarding, password resets and account administration.
+5. Document additional support incidents and verify DNS/forwarder behaviour.
 6. Verify independent backup storage and repeat recovery testing with a standard domain user.
 
 ## 21-1. Later Expansion
@@ -1559,6 +1586,44 @@ I then rebooted the workstation and repeated the validation checks to make sure 
 The recovered virtual machines were shut down after testing. The original domain controller remained operational on the live network.
 
 One of the most useful lessons from this exercise was that successfully restoring a virtual machine does not necessarily mean the services inside it are working correctly. I needed to validate authentication, domain trust, shared resources and policy processing separately before considering the Windows recovery test successful.
+
+---
+
+## 24. Active Directory User Administration and Account Recovery — December 12, 2026
+
+With the Windows domain operational, I moved on to practising end-user support rather than adding more infrastructure.
+
+I used a standard domain test account to verify authentication, inspect user privileges and reproduce an account lockout. Since the default domain policy did not enforce account lockouts, I created a temporary fine-grained password policy scoped to the test account.
+
+### Validation Results
+
+| Validation | Result |
+| --- | --- |
+| Standard domain-user authentication | Passed |
+| User identity and privilege inspection | Completed |
+| Kerberos ticket verification | Passed |
+| Fine-grained password policy assignment | Verified |
+| Account lockout after five failed attempts | Reproduced |
+| Security Event 4740 investigation | Verified |
+| Source workstation identification | Verified |
+| Administrative account unlock | Passed |
+| Existing password preserved | Verified |
+| Post-recovery authentication | Passed |
+| Security Event 4767 verification | Passed |
+| Temporary policy removal | Completed |
+| Original domain password policy | Unchanged |
+
+The main lesson from this exercise was that an account can be enabled but still unable to authenticate. Checking the account status and understanding why access failed allowed me to choose an appropriate resolution instead of immediately resetting the password.
+
+This was a guided personal homelab exercise designed to practise a common help desk incident.
+
+### Technical Documentation
+
+- [Account lockout investigation and recovery](docs/ad-user-provisioning-and-account-recovery.md)
+- [Simulated help desk incident ticket](docs/ad-account-recovery-ticket.md)
+- [Screenshot evidence index](docs/ad-account-recovery-evidence.md)
+
+![Account lockout and recovery verification](images/ad-account-recovery/15-unlock-verification.png)
 
 ### Technical Documentation
 
