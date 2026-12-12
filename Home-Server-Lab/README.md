@@ -60,7 +60,7 @@ Restored the Windows domain controller and client to isolated VMs, repaired a fa
 - [Proxmox deployment](#4-proxmox-ve-deployment)
 - [Networking](#6-proxmox-networking)
 - [AdGuard Home DNS](#9-adguard-home-dns-deployment)
-- [Windows Server deployment](#17-windows-server-vm-deployment)
+- [Windows domain deployment](#22-active-directory-and-windows-11-client--initial-deployment)
 - [Current Windows domain milestone](#22-active-directory-and-windows-11-client-current-milestone)
 
 ---
