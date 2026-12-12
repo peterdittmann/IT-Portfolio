@@ -1587,6 +1587,14 @@ The recovered virtual machines were shut down after testing. The original domain
 
 One of the most useful lessons from this exercise was that successfully restoring a virtual machine does not necessarily mean the services inside it are working correctly. I needed to validate authentication, domain trust, shared resources and policy processing separately before considering the Windows recovery test successful.
 
+### Technical Documentation
+
+- [Active Directory disaster recovery case study](docs/active-directory-disaster-recovery.md)
+- [Proxmox backup and restore procedure](docs/proxmox-backup-restore.md)
+- [Machine-account trust troubleshooting and recovery](docs/machine-account-trust-recovery.md)
+- [Isolated recovery network diagram](diagram/recovery-network.md)
+- [Recovery screenshot evidence](images/recovery-2026-12-05/)
+
 ---
 
 ## 24. Active Directory User Administration and Account Recovery — December 12, 2026
@@ -1625,13 +1633,7 @@ This was a guided personal homelab exercise designed to practise a common help d
 
 ![Account lockout and recovery verification](images/ad-account-recovery/15-unlock-verification.png)
 
-### Technical Documentation
-
-- [Active Directory disaster recovery case study](docs/active-directory-disaster-recovery.md)
-- [Proxmox backup and restore procedure](docs/proxmox-backup-restore.md)
-- [Machine-account trust troubleshooting and recovery](docs/machine-account-trust-recovery.md)
-- [Isolated recovery network diagram](diagram/recovery-network.md)
-- [Recovery screenshot evidence](images/recovery-2026-12-05/)
+---
 
 ### Remaining Work
 
