@@ -1,7 +1,5 @@
 # Account recovery evidence
 
-Screenshots from the guided lab, in capture order. Browser and host navigation cropped; selected identifiers masked.
-
 - [account status](../images/ad-account-recovery/01-account-status.png)
 - [domain group membership](../images/ad-account-recovery/02-domain-group-membership.png)
 - [kerberos baseline 1](../images/ad-account-recovery/03-kerberos-baseline-1.png)
