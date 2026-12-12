@@ -8,6 +8,18 @@ I completed my **CompTIA A+** in April 2026. Outside of work, I've been building
 
 These are **personal projects and lab exercises**, not paid IT administration experience.
 
+## Featured Support Case Study
+
+### [Active Directory — Account Lockout Investigation and Recovery](./Home-Server-Lab/docs/ad-user-provisioning-and-account-recovery.md)
+
+December 12, 2026
+
+I wanted to practise a common help desk problem: a domain user who couldn't sign in. I reproduced an account lockout in my Windows domain, investigated the account status and Security event logs, and restored access without resetting the user's password.
+
+I verified the recovery through Kerberos authentication and removed the temporary test policy afterwards.
+
+[Technical case study](./Home-Server-Lab/docs/ad-user-provisioning-and-account-recovery.md) · [Simulated support ticket](./Home-Server-Lab/docs/ad-account-recovery-ticket.md) · [Screenshot evidence](./Home-Server-Lab/docs/ad-account-recovery-evidence.md)
+
 ## Projects
 
 ### [Home Server and Windows Domain Lab](./Home-Server-Lab)
@@ -26,7 +38,7 @@ I also deployed Plex in a separate LXC container with external media storage and
 
 **What I've worked with:** Proxmox VE, Windows Server 2022, Windows 11 Pro, Active Directory Domain Services, DNS, PowerShell, VirtIO drivers, Debian Linux, and basic network troubleshooting.
 
-> **Still to do:** standard domain-user sign-in, OUs and groups, custom Group Policy, shared-folder permissions, and off-host backup redundancy.
+> > **Still to do:** expand the OU structure and security groups, create and verify custom Group Policy, test shared-folder and NTFS permissions, and improve off-host backup redundancy.
 
 [Read the Home Server Lab](./Home-Server-Lab) · [Windows Server deployment](./Home-Server-Lab/docs/windows-server-ad-ds-deployment.md) · [Windows client domain join](./Home-Server-Lab/docs/windows-client-domain-join.md)
 
