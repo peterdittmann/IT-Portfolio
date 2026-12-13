@@ -1,6 +1,6 @@
 # Active Directory — Account Lockout Investigation and Recovery
 
-Completed December 12, 2026 · Guided personal homelab (not production experience).
+Completed December 12, 2026 · Personal homelab (not production experience).
 
 I wanted to practise a common help desk incident: a domain user who cannot sign in. I used my Windows Server domain controller (DC-01) and Windows 11 client (WIN11-CLIENT) in Proxmox to reproduce a lockout, investigate it and restore access.
 
