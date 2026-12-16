@@ -12,7 +12,7 @@ These are personal projects and lab exercises, not paid IT administration experi
 
 ### [Active Directory account lockout investigation and recovery](Home-Server-Lab/docs/ad-user-provisioning-and-account-recovery.md)
 
-In a guided lab exercise on December 12, 2026, I reproduced a domain account lockout, investigated the account properties and Windows Security logs, unlocked the account without resetting its password, and verified authentication. I removed the temporary test policy afterwards.
+In a lab exercise on December 12, 2026, I reproduced a domain account lockout, investigated the account properties and Windows Security logs, unlocked the account without resetting its password, and verified authentication. I removed the temporary test policy afterwards.
 
 [Technical case study](Home-Server-Lab/docs/ad-user-provisioning-and-account-recovery.md) · [Simulated support ticket](Home-Server-Lab/docs/ad-account-recovery-ticket.md) · [Screenshot evidence](Home-Server-Lab/docs/ad-account-recovery-evidence.md)
 
