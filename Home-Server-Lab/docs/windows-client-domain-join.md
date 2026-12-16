@@ -1,65 +1,61 @@
-# Windows 11 Client Deployment and Active Directory Domain Join
+# Windows 11 client deployment and domain join
 
-**Environment:** Independent Proxmox homelab — not professional production experience  
-**Status:** Domain joined and secure channel validated; domain-user sign-in and AD computer-object screenshot pending.
+**Environment:** Personal Proxmox homelab  
+**Status:** Domain joined; machine trust and standard domain-user authentication verified.
 
-## Why I built this
-I wanted to take the domain controller I had already set up and see whether a Windows workstation could actually find it, join the domain, and keep a working trust relationship. That meant testing the network and DNS before treating a successful join wizard as proof that everything was working.
+## Objective
+
+I wanted to verify that a Windows workstation could discover my domain controller, join the domain and maintain a working trust relationship.
 
 ## Environment
+
 | Component | Configuration |
 |---|---|
 | Hypervisor | Proxmox VE 9.2 |
 | VM | 103, `win11-client` |
-| Windows hostname | `WIN11-CLIENT` |
-| Guest OS | Windows 11 Pro |
-| Assigned memory | 4 GiB |
-| Virtual network | Red Hat VirtIO Ethernet adapter, bridged to LAN |
-| IPv4 address observed | `192.168.1.64/24` via DHCP |
-| Gateway / DHCP server | `192.168.1.254` |
+| Hostname | `WIN11-CLIENT` |
+| OS | Windows 11 Pro |
+| Memory | 4 GiB |
+| Network | Red Hat VirtIO Ethernet adapter, `vmbr0` |
+| IPv4 observed | `192.168.1.64/24` via DHCP |
+| Gateway / DHCP | `192.168.1.254` |
 | Domain controller | `DC-01`, `192.168.1.12` |
-| AD domain | `ad.seasonandsavour.com` |
+| Domain | `ad.seasonandsavour.com` |
 | Initial local account | `LabAdmin` |
 
-## Deployment and baseline
-Installed Windows 11 Pro in VM 103, completed local-account setup, and verified the VirtIO network interface. The initial `ipconfig /all` output showed DHCP addressing, the router as the gateway, and DNS servers from the household network. Connectivity checks to the gateway and DC returned replies.
+## Deployment and DNS troubleshooting
 
-## DNS investigation and resolution
-The client could reach `192.168.1.12`, and explicit DNS queries against that address resolved the AD domain's A record and the LDAP domain-controller SRV record. However, default `nslookup` calls selected ISP-provided IPv6 DNS servers and returned non-existent-domain responses for the private AD zone. This showed that network reachability and correct default DNS selection were separate issues.
+I installed Windows 11 Pro, completed local-account setup and verified the VirtIO network interface. `ipconfig /all` showed DHCP addressing and household DNS settings. Both the gateway and domain controller responded to connectivity tests.
 
-Configured the Windows client's IPv4 DNS to use `192.168.1.12`. Because IPv6 router-advertised resolvers remained in use, adjusted the client's IPv6 DNS configuration through the network adapter interface. After this change, `Get-DnsClientServerAddress` showed the AD DNS server for IPv4 and no IPv6 DNS server addresses, and unqualified `nslookup` queries returned the AD domain and LDAP SRV record from `192.168.1.12`. IPv6 itself was not disabled. The broader household IPv6 DNS design remains a follow-up consideration.
+Explicit DNS queries against `192.168.1.12` resolved the AD domain A record and LDAP domain-controller SRV record. Default `nslookup` queries instead selected ISP-provided IPv6 resolvers and returned non-existent-domain responses for the private AD zone.
+
+I configured IPv4 DNS to use `192.168.1.12` and adjusted IPv6 DNS settings through the network adapter interface. `Get-DnsClientServerAddress` then showed the AD DNS server for IPv4 and no IPv6 DNS server addresses. Default queries resolved the domain and LDAP SRV record through the DC. IPv6 itself was not disabled; the wider household IPv6 DNS design remains a follow-up item.
 
 ## Domain join and verification
-Used System Properties (`sysdm.cpl`) to join `WIN11-CLIENT` to `ad.seasonandsavour.com` with domain administrator credentials. Windows accepted the join and requested a restart. After restarting:
+
+Using System Properties (`sysdm.cpl`), I joined the client to `ad.seasonandsavour.com` with domain administrator credentials. Windows accepted the join and requested a restart.
 
 ```powershell
 Test-ComputerSecureChannel
 # True
-
 (Get-ItemProperty 'HKLM:\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters').Domain
 # ad.seasonandsavour.com
 ```
 
-The secure-channel result confirms the computer trust relationship was working when tested. The registry result confirms the primary DNS domain suffix; it is supporting evidence rather than a standalone domain-membership test.
+The secure-channel result verified machine trust at the time of testing. The registry value is supporting evidence of the primary DNS suffix, not a standalone membership test.
 
-## Separate unresolved observation
-A `Get-CimInstance Win32_ComputerSystem` query returned `Invalid class (0x80041010)` after earlier mistyped attempts. This did not prevent the secure-channel check from succeeding. CIM/WMI class availability has **not** been repaired or independently diagnosed and should not be described as resolved.
+![Domain join accepted](../images/client-08-domain-join-restart-required.png)
 
-## Evidence
-| Evidence | File |
-|---|---|
-| Domain join accepted; restart required | [client-08-domain-join-restart-required.png](../images/client-08-domain-join-restart-required.png) |
-| Post-restart secure channel `True` | [client-10-secure-channel-verified.png](../images/client-10-secure-channel-verified.png) |
-| CIM error retained for later investigation | [client-09-cim-verification-error.png](../images/client-09-cim-verification-error.png) |
+![Secure channel verified after restart](../images/client-10-secure-channel-verified.png)
 
-Additional baseline and DNS screenshots are in [`../images/`](../images/);
+## Subsequent validation
 
-## Skills demonstrated
-Windows 11 VM deployment; VirtIO networking; DHCP and TCP/IP validation; DNS A/SRV record troubleshooting; IPv4/IPv6 DNS resolver investigation; Windows domain joining; PowerShell trust verification; documenting an unresolved diagnostic separately from a successful service validation.
+On December 12, 2026, I verified standard domain-user authentication using `amorgan`, investigated a controlled account lockout and verified restored access through `whoami` and Kerberos tickets. See the [account recovery case study](ad-user-provisioning-and-account-recovery.md) and [evidence index](ad-account-recovery-evidence.md).
 
-## Next steps
-1. On DC-01, capture `WIN11-CLIENT` in Active Directory Users and Computers (Computers container or assigned OU).
-2. Create a limited-privilege test domain user and verify interactive sign-in on `WIN11-CLIENT`.
-3. Create a small OU/group structure and one test Group Policy; verify application with `gpresult`.
-4. Add SMB/NTFS permissions exercises and deliberately broken support scenarios.
-5. Investigate the CIM/WMI invalid-class error separately if it persists.
+## Remaining work
+
+- Capture the live client computer object in AD Users and Computers if not already documented.
+- Expand OUs and security groups; test a custom GPO and SMB/NTFS permissions.
+- Investigate the separate `Get-CimInstance Win32_ComputerSystem` error `Invalid class (0x80041010)`. This did not prevent secure-channel validation and has not been diagnosed or repaired.
+
+[CIM error evidence](../images/client-09-cim-verification-error.png) · [Additional deployment screenshots](../images/) · [Home Server Lab](../README.md)
