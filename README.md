@@ -8,7 +8,13 @@ I'm Peter, a Calgary-based chef working towards my first IT support role. In kit
 
 These are personal projects and lab exercises, not paid IT administration experience.
 
-## Featured support case study
+## Featured support case studies
+
+### [Departmental file access and permission recovery](Home-Server-Lab/docs/ad-security-groups-and-file-services.md)
+
+In a guided December 2026 lab, I set up departmental AD security groups and SMB/NTFS access, tested user permissions, and reproduced a missing-group access issue. I restored the lab user's access and verified file operations while keeping the other shares restricted.
+
+[Technical lab](Home-Server-Lab/docs/ad-security-groups-and-file-services.md) · [Access incident](Home-Server-Lab/docs/shared-folder-access-incident.md) · [Simulated support ticket](Home-Server-Lab/docs/shared-folder-access-ticket.md) · [Screenshot evidence](Home-Server-Lab/docs/file-services-evidence.md)
 
 ### [Active Directory account lockout investigation and recovery](Home-Server-Lab/docs/ad-user-provisioning-and-account-recovery.md)
 
@@ -20,7 +26,7 @@ In a lab exercise on December 12, 2026, I reproduced a domain account lockout, i
 
 | Project | What I worked on |
 | --- | --- |
-| [Lenovo Home Server Lab](Home-Server-Lab/) | Hardware troubleshooting, Proxmox, Windows Server, AD DNS, domain joins and isolated backup recovery |
+| [Lenovo Home Server Lab](Home-Server-Lab/) | Hardware troubleshooting, Proxmox, Windows Server, AD DNS, domain joins, SMB/NTFS permissions and isolated backup recovery |
 | [IT Support Lab](IT-Support-Lab/) | Account access, shared folders, permissions, printers and Windows troubleshooting |
 | [Troubleshooting Playbook](Troubleshooting-Playbook/) | Diagnostic notes for connectivity, DNS, permissions, services and performance |
 | [Earlier Active Directory Lab](Active-Directory-Lab/) | Foundational domain administration, users, groups and policy practice |
@@ -36,6 +42,6 @@ In a lab exercise on December 12, 2026, I reproduced a domain account lockout, i
 
 ## Tools I've used in labs
 
-Windows 10/11, Windows Server 2022, Active Directory, PowerShell, Command Prompt, Ubuntu, Debian, Proxmox VE, QEMU/KVM, Docker, TCP/IP, DHCP, DNS, ICMP, UFW and Cloudflare Tunnel.
+Windows 10/11, Windows Server 2022, Active Directory, SMB, NTFS permissions, PowerShell, Command Prompt, Ubuntu, Debian, Proxmox VE, QEMU/KVM, Docker, TCP/IP, DHCP, DNS, ICMP, UFW and Cloudflare Tunnel.
 
 I'm looking for my first Help Desk, IT Support, Service Desk or Desktop Support role, where I can help users solve problems and learn from experienced technicians.
