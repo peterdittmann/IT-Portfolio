@@ -12,7 +12,7 @@ These are personal projects and lab exercises, not paid IT administration experi
 
 ### [Departmental file access and permission recovery](Home-Server-Lab/docs/ad-security-groups-and-file-services.md)
 
-In a guided December 2026 lab, I set up departmental AD security groups and SMB/NTFS access, tested user permissions, and reproduced a missing-group access issue. I restored the lab user's access and verified file operations while keeping the other shares restricted.
+In a December 2026 lab, I set up departmental AD security groups and SMB/NTFS access, tested user permissions, and reproduced a missing-group access issue. I restored the lab user's access and verified file operations while keeping the other shares restricted.
 
 [Technical lab](Home-Server-Lab/docs/ad-security-groups-and-file-services.md) · [Access incident](Home-Server-Lab/docs/shared-folder-access-incident.md) · [Simulated support ticket](Home-Server-Lab/docs/shared-folder-access-ticket.md) · [Screenshot evidence](Home-Server-Lab/docs/file-services-evidence.md)
 
