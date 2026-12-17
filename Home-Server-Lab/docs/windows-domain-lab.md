@@ -11,7 +11,7 @@ This page previously contained my initial standalone Windows Server build notes.
 ## Support and recovery
 
 - [AD security groups and departmental file services](ad-security-groups-and-file-services.md)
-- [Shared folder access incident](shared-folder-access-incident.md) · [Support ticket](shared-folder-access-ticket.md) · [Screenshot evidence](file-services-evidence.md)
+- [Shared folder access incident](shared-folder-access-incident.md) - [Support ticket](shared-folder-access-ticket.md) - [Screenshot evidence](file-services-evidence.md)
 - [Account lockout investigation and recovery](ad-user-provisioning-and-account-recovery.md)
 - [Simulated support ticket](ad-account-recovery-ticket.md)
 - [Proxmox backup and isolated restore](proxmox-backup-restore.md)
