@@ -1,6 +1,6 @@
 # Recovering a Windows domain from Proxmox backups
 
-**December 5, 2026 · Personal homelab · Guided recovery and troubleshooting exercise**
+**December 5, 2026 · Personal homelab · Recovery and troubleshooting exercise**
 
 I wanted to find out whether my Windows domain backups were actually usable, rather than just checking that a backup file existed. I restored the domain controller and Windows 11 client as separate VMs on an isolated bridge. The restored client could find the domain controller but its machine-account trust test failed. I worked through DNS, connectivity, time and authentication checks before repairing the secure channel without removing the computer from the domain.
 
