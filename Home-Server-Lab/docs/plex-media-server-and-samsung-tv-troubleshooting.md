@@ -1,6 +1,6 @@
 # Plex Media Server on Proxmox — Deployment and Samsung TV Playback Troubleshooting
 
-**Lab type:** Personal homelab, independently configured with troubleshooting guidance  
+**Lab type:** Personal homelab — media server deployment and connectivity troubleshooting  
 **Date documented:** October 2026  
 **Status:** Plex running; playback working on Samsung TV; exact DNS failure mechanism not proven
 
