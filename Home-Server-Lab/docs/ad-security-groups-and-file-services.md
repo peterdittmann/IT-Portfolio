@@ -1,6 +1,6 @@
 # Active Directory security groups and departmental file services
 
-**Completed:** December 16–17, 2026 · **Environment:** guided personal homelab
+**Completed:** December 16–17, 2026 · **Environment:** personal homelab
 
 I wanted to practise how a help desk technician might handle departmental file access rather than granting permissions directly to individual users. I built three departmental shares, tested access as standard domain users, then simulated a missing group membership and restored access.
 
