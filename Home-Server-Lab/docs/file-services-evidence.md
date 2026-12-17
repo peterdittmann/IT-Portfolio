@@ -1,6 +1,6 @@
 # Departmental file services — screenshot evidence
 
-These are selected screenshots from my guided December 16–17, 2026 homelab. The original screenshots were cropped to the guest console and exported as flattened PNGs; domain-specific security identifiers and the global IPv6 address were covered with opaque masks. The relevant commands, errors, group names, test identities, private lab addresses and results remain visible. No screenshot content was reconstructed.
+These are selected screenshots from my December 16–17, 2026 homelab. The original screenshots were cropped to the guest console and exported as flattened PNGs; domain-specific security identifiers and the global IPv6 address were covered with opaque masks. The relevant commands, errors, group names, test identities, private lab addresses and results remain visible. No screenshot content was reconstructed.
 
 [Lab setup](ad-security-groups-and-file-services.md) · [Incident](shared-folder-access-incident.md) · [Simulated ticket](shared-folder-access-ticket.md)
 
