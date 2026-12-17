@@ -1,6 +1,6 @@
 # Simulated service desk ticket — Finance shared folder access
 
-> Training record for a guided homelab simulation. Not a real service desk ticket or production incident.
+> Training record for a homelab simulation. Not a real service desk ticket or production incident.
 
 | Field | Details |
 | --- | --- |
