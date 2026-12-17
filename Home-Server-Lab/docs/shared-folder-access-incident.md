@@ -6,7 +6,7 @@
 
 ## Scenario
 
-A standard Finance test user, `AD\amorgan`, could no longer open `\\DC-01\Finance`. The user should have access through `GG_Finance` nested in `DL_Finance_RW`. This was a guided simulation: I deliberately introduced the missing membership rather than discovering an unknown production fault.
+A standard Finance test user, `AD\amorgan`, could no longer open `\\DC-01\Finance`. The user should have access through `GG_Finance` nested in `DL_Finance_RW`. This was a simulation: I deliberately introduced the missing membership rather than discovering an unknown production fault.
 
 ## Baseline and fault reproduction
 
