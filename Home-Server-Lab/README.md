@@ -2,7 +2,7 @@
 
 I was given an older Lenovo desktop that wouldn't display video. After troubleshooting the display connection, I tested the hardware, upgraded the RAM and installed Proxmox. I've since used it to practise Linux administration, Windows domain support, DNS troubleshooting and backup recovery.
 
-This is a personal homelab, not a production environment. The account recovery and departmental file-services exercises were guided.
+This is a personal homelab, not a production environment.
 
 ## Start here
 
