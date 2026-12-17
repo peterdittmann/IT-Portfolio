@@ -2,19 +2,22 @@
 
 I was given an older Lenovo desktop that wouldn't display video. After troubleshooting the display connection, I tested the hardware, upgraded the RAM and installed Proxmox. I've since used it to practise Linux administration, Windows domain support, DNS troubleshooting and backup recovery.
 
-This is a personal homelab, not a production environment. The account recovery exercise was guided.
+This is a personal homelab, not a production environment. The account recovery and departmental file-services exercises were guided.
 
 ## Start here
 
 | Case study | Result |
 | --- | --- |
+| [Departmental file services and access recovery](docs/ad-security-groups-and-file-services.md) | Configured group-based SMB/NTFS access, tested departmental isolation and restored missing-group access |
 | [AD account lockout and recovery](docs/ad-user-provisioning-and-account-recovery.md) | Reproduced a lockout, investigated Security events, restored access without a password reset |
 | [Windows client domain join](docs/windows-client-domain-join.md) | Corrected DNS selection and verified the domain secure channel |
 | [AD disaster recovery](docs/active-directory-disaster-recovery.md) | Restored two VMs on an isolated bridge and validated domain services |
 | [Machine-account trust recovery](docs/machine-account-trust-recovery.md) | Repaired trust and verified it after reboot |
 | [Plex playback troubleshooting](docs/plex-media-server-and-samsung-tv-troubleshooting.md) | Restored TV playback after changing its DNS resolver |
 
-[Simulated help desk ticket](docs/ad-account-recovery-ticket.md) · [Account recovery evidence](docs/ad-account-recovery-evidence.md)
+[Account recovery ticket](docs/ad-account-recovery-ticket.md) · [Account recovery evidence](docs/ad-account-recovery-evidence.md)
+
+[File access incident](docs/shared-folder-access-incident.md) · [File access ticket](docs/shared-folder-access-ticket.md) · [File services evidence](docs/file-services-evidence.md)
 
 ## Infrastructure
 
@@ -33,7 +36,7 @@ Documented configuration as of December 2026; deployed guests are not necessaril
 | Network | vmbr0, 192.168.1.0/24; gateway 192.168.1.254 |
 | CT 100 | Debian 13 general-purpose lab; DHCP |
 | CT 101 | AdGuard Home on Debian 13; 192.168.1.11; DNS TCP/UDP 53 |
-| VM 102 | DC-01; Windows Server 2022; AD DS and DNS; 192.168.1.12 |
+| VM 102 | DC-01; Windows Server 2022; AD DS, DNS and lab SMB file shares; 192.168.1.12 |
 | VM 103 | Windows 11 Pro; domain joined; DHCP; DNS points to DC-01 |
 | CT 104 | Plex in Debian LXC; external media bind mount |
 | vmbr1 | Isolated recovery bridge, no physical uplink |
@@ -55,6 +58,10 @@ The Windows domain is `ad.seasonandsavour.com`. Household IPv4 DNS uses AdGuard;
 - [Windows domain lab — earlier deployment notes](docs/windows-domain-lab.md)
 - [Windows client domain join](docs/windows-client-domain-join.md)
 - [Account provisioning and recovery](docs/ad-user-provisioning-and-account-recovery.md)
+- [AD security groups and departmental file services](docs/ad-security-groups-and-file-services.md)
+- [Shared folder access incident and recovery](docs/shared-folder-access-incident.md)
+- [Simulated shared folder access ticket](docs/shared-folder-access-ticket.md)
+- [File services screenshot evidence](docs/file-services-evidence.md)
 
 ### Recovery and other services
 
@@ -78,12 +85,15 @@ The Windows domain is `ad.seasonandsavour.com`. Household IPv4 DNS uses AdGuard;
 | Standard domain-user sign-in and Kerberos | Verified December 12 |
 | Account lockout and unlock events 4740 / 4767 | Verified December 12 |
 | Temporary fine-grained password policy | Removed; original domain policy unchanged |
+| Departmental AD security groups and file shares | Three departmental OUs, global/domain-local security groups and SMB shares configured December 16–17 |
+| Departmental permissions | SMB/NTFS permissions verified; authorized access and cross-department denial tested |
+| Missing-group access incident | Access restored, fresh logon token verified and Finance file operations tested |
 
 ## Remaining work
 
-- Expand organisational units and security groups.
+- Build on the departmental OU/group structure with user lifecycle and offboarding exercises.
 - Create and verify custom Group Policy.
-- Test SMB shares and NTFS permissions.
+- Extend file-service validation with additional regression tests and a separate member-server design when resources allow.
 - Improve independent backup redundancy and repeat recovery tests with a standard user.
 - Investigate the separate CIM/WMI issue.
 - Add monitoring and verify DNS forwarding configuration.
