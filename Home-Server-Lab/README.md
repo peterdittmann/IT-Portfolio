@@ -8,12 +8,15 @@ This is a personal homelab, not a production environment.
 
 | Case study | Result |
 | --- | --- |
+| [Employee onboarding, transfer and offboarding](docs/employee-lifecycle-management.md) | Provisioned a fictional user, corrected GPO drive mapping, verified role-based access changes and disabled the account |
 | [Departmental file services and access recovery](docs/ad-security-groups-and-file-services.md) | Configured group-based SMB/NTFS access, tested departmental isolation and restored missing-group access |
 | [AD account lockout and recovery](docs/ad-user-provisioning-and-account-recovery.md) | Reproduced a lockout, investigated Security events, restored access without a password reset |
 | [Windows client domain join](docs/windows-client-domain-join.md) | Corrected DNS selection and verified the domain secure channel |
 | [AD disaster recovery](docs/active-directory-disaster-recovery.md) | Restored two VMs on an isolated bridge and validated domain services |
 | [Machine-account trust recovery](docs/machine-account-trust-recovery.md) | Repaired trust and verified it after reboot |
 | [Plex playback troubleshooting](docs/plex-media-server-and-samsung-tv-troubleshooting.md) | Restored TV playback after changing its DNS resolver |
+
+[Employee lifecycle requests](docs/employee-lifecycle-tickets.md) · [Onboarding checklist](docs/employee-onboarding-checklist.md) · [Offboarding checklist](docs/employee-offboarding-checklist.md) · [Lifecycle evidence](docs/employee-lifecycle-evidence.md)
 
 [Account recovery ticket](docs/ad-account-recovery-ticket.md) · [Account recovery evidence](docs/ad-account-recovery-evidence.md)
 
@@ -62,6 +65,11 @@ The Windows domain is `ad.seasonandsavour.com`. Household IPv4 DNS uses AdGuard;
 - [Shared folder access incident and recovery](docs/shared-folder-access-incident.md)
 - [Simulated shared folder access ticket](docs/shared-folder-access-ticket.md)
 - [File services screenshot evidence](docs/file-services-evidence.md)
+- [Employee onboarding, transfer and offboarding](docs/employee-lifecycle-management.md)
+- [Simulated employee lifecycle requests](docs/employee-lifecycle-tickets.md)
+- [User onboarding checklist](docs/employee-onboarding-checklist.md)
+- [User offboarding checklist](docs/employee-offboarding-checklist.md)
+- [Employee lifecycle screenshot evidence](docs/employee-lifecycle-evidence.md)
 
 ### Recovery and other services
 
@@ -88,11 +96,14 @@ The Windows domain is `ad.seasonandsavour.com`. Household IPv4 DNS uses AdGuard;
 | Departmental AD security groups and file shares | Three departmental OUs, global/domain-local security groups and SMB shares configured December 16–17 |
 | Departmental permissions | SMB/NTFS permissions verified; authorized access and cross-department denial tested |
 | Missing-group access incident | Access restored, fresh logon token verified and Finance file operations tested |
+| Departmental user lifecycle | Finance onboarding, transfer to Operations and offboarding verified in December 2026 |
+| Custom user Group Policy | Finance and Operations mappings verified after troubleshooting; IT mapping configured but not positively tested in this exercise |
+| Offboarding validation | Disabled sign-in rejected; departmental membership removed; final matching SMB session count 0; both test files retained |
 
 ## Remaining work
 
-- Build on the departmental OU/group structure with user lifecycle and offboarding exercises.
-- Create and verify custom Group Policy.
+- Test the IT drive-map preference with a standard IT user and regression-test departmental mappings.
+- Extend user lifecycle exercises with additional access request and account recovery scenarios.
 - Extend file-service validation with additional regression tests and a separate member-server design when resources allow.
 - Improve independent backup redundancy and repeat recovery tests with a standard user.
 - Investigate the separate CIM/WMI issue.

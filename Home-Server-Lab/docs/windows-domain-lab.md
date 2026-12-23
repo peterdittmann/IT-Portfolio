@@ -8,6 +8,13 @@ This page previously contained my initial standalone Windows Server build notes.
 - [Windows 11 client deployment, DNS investigation and domain join](windows-client-domain-join.md)
 
 
+## Employee lifecycle and Group Policy
+
+- [Active Directory employee onboarding, transfer and offboarding](employee-lifecycle-management.md)
+- [Simulated service desk requests](employee-lifecycle-tickets.md)
+- [Onboarding checklist](employee-onboarding-checklist.md) · [Offboarding checklist](employee-offboarding-checklist.md)
+- [Employee lifecycle screenshot evidence](employee-lifecycle-evidence.md)
+
 ## Support and recovery
 
 - [AD security groups and departmental file services](ad-security-groups-and-file-services.md)
